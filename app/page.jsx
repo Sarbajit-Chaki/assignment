@@ -1,12 +1,13 @@
 import ProductCard from "@/components/product/ProductCard";
 import Slider from "@/components/slider/Slider";
+import { connectDB } from "@/config/db";
+import Product from "@/models/Product";
 
 export default async function Home() {
-  const res = await fetch(`${process.env.BASE_URL}/api/products`, {
-    cache: "force-cache"
-  });
-  const data = await res.json();
-  console.log(data);
+  await connectDB();
+  let data = await Product.find();
+
+  data = JSON.parse(JSON.stringify(data));
 
   return (
     <>
